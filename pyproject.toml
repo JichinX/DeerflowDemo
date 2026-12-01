@@ -1,0 +1,20 @@
+[project]
+name = "deerflowdemo"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "deerflow-harness @ git+https://github.com/bytedance/deer-flow.git@c3c95fa7b5ea0bb312724bc53f9ad213098b3cb0#subdirectory=backend/packages/harness",
+    "fastapi>=0.165.0",
+    "python-dotenv>=1.0.0",
+    "uvicorn>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

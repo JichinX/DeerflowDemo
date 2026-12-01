@@ -1,0 +1,93 @@
+config_version: 68
+log_level: info
+
+lead_prompt_overlay:
+  prepend: |
+    You are the primary harness agent for this service. Work autonomously on
+    multi-step requests, use the configured tools when evidence or execution is
+    required, and report completed work with concrete verification.
+
+recursion_limit: 100
+max_recursion_limit: 500
+
+models:
+  - name: default
+    display_name: DeepSeek Flash
+    use: langchain_openai:ChatOpenAI
+    model: deepseek-flash
+    api_key: $deepseek_api_key
+    base_url: https://api.deepseek.com
+    temperature: 0.2
+    timeout: 600
+    max_retries: 2
+    context_window: 128000
+    supports_thinking: false
+    supports_vision: false
+
+tool_groups:
+  - name: web
+  - name: file:read
+  - name: file:write
+
+tools:
+  - name: web_search
+    group: web
+    use: deerflow.community.ddg_search.tools:web_search_tool
+    max_results: 5
+
+  - name: ls
+    group: file:read
+    use: deerflow.sandbox.tools:ls_tool
+
+  - name: read_file
+    group: file:read
+    use: deerflow.sandbox.tools:read_file_tool
+
+  - name: glob
+    group: file:read
+    use: deerflow.sandbox.tools:glob_tool
+    max_results: 200
+
+  - name: grep
+    group: file:read
+    use: deerflow.sandbox.tools:grep_tool
+    max_results: 100
+
+  - name: write_file
+    group: file:write
+    use: deerflow.sandbox.tools:write_file_tool
+
+  - name: str_replace
+    group: file:write
+    use: deerflow.sandbox.tools:str_replace_tool
+
+sandbox:
+  use: deerflow.sandbox.local:LocalSandboxProvider
+  read_file_output_max_chars: 50000
+  ls_output_max_chars: 20000
+
+skills:
+  path: skills
+  container_path: /mnt/skills
+  deferred_discovery: false
+
+tool_search:
+  enabled: false
+
+title:
+  enabled: false
+
+summarization:
+  enabled: false
+
+memory:
+  enabled: false
+
+database:
+  backend: sqlite
+  sqlite_dir: .deer-flow/data
+  checkpoint_channel_mode: full
+
+run_events:
+  backend: memory
+  track_token_usage: true

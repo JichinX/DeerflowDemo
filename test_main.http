@@ -1,0 +1,26 @@
+### Health
+GET http://127.0.0.1:8000/health
+Accept: application/json
+
+### Chat
+POST http://127.0.0.1:8000/api/chat
+Content-Type: application/json
+
+{
+  "message": "检查当前项目并总结技术栈",
+  "thread_id": "demo-1"
+}
+
+### Stream
+POST http://127.0.0.1:8000/api/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "message": "列出当前目录，然后解释代码结构",
+  "thread_id": "demo-1"
+}
+
+### Thread history
+GET http://127.0.0.1:8000/api/threads/demo-1
+Accept: application/json
